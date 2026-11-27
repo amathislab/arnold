@@ -2,7 +2,7 @@
 
 **A multi-task, multi-embodiment muscle transformer policy**
 
-[**Project site & documentation**](https://cnai.epfl.ch/arnold/) · [**Paper (PDF)**](https://arxiv.org/pdf/2508.18066) · [arXiv](https://arxiv.org/abs/2508.18066) · [**Checkpoints & data**](https://zenodo.org/records/23015391)
+[**Project site & documentation**](https://cnai.epfl.ch/arnold/) · [**Paper (PDF)**](https://arxiv.org/pdf/2508.18066) · [**Checkpoints & data**](https://zenodo.org/records/23015391)
 
 Arnold controls four simulated musculoskeletal embodiments across **14 tasks** in reaching, dexterous manipulation, and locomotion. A shared sensorimotor vocabulary lets one transformer handle different observations and muscle actions. Training combines on-policy behavior cloning, single-task reinforcement learning, and self-distillation.
 
