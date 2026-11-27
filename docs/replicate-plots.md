@@ -1,7 +1,7 @@
 # Replicate plots
 
-Scripts for the paper's performance plots and learning curves. All figures are written under
-`data/figures/`.
+These scripts regenerate individual performance plots and learning curves under
+`data/figures/`. See [Paper figures](paper-figures.md) for the assembled submission figures.
 
 The plotting commands read evaluation results, TensorBoard logs or curve caches.
 Install the inputs matching the current layout first — see [Data and checkpoints](data.md). The **Requires** line on
@@ -20,8 +20,8 @@ PPO normalization-ablation arms have one run and show no seed error bar.
 
 ### Radar plot
 
-Radar chart comparing multi-task performance (PPO, BC, Arnold) against the single-task
-experts.
+Recreates the radar comparison in [Figure 3B](paper-figures.md#figure-3-multi-task-performance)
+using PPO, BC, Arnold, and the single-task experts.
 
 - **Script**: `plotting/plot_radar.py`
 - **Requires**: `data/final_benchmarks/`
@@ -56,8 +56,9 @@ error bar. See [Multi-task RL baselines](mt-baselines.md) for the MT-PPO bar.
 
 ### Arnold ablation bar plot
 
-Per-task bar plot comparing agent variants (BC, OBC w/o obs norm, OBC, OBC-PPO, Arnold)
-against the experts, plus an improvement-over-baseline version.
+Recreates the per-task comparison in [Figure 3C](paper-figures.md#figure-3-multi-task-performance)
+for BC, OBC without observation normalization, OBC, OBC-PPO, and Arnold. The script also
+plots improvement over the baseline.
 
 - **Script**: `plotting/plot_arnold_ablation_bars.py`
 - **Requires**: `data/final_benchmarks/`
@@ -94,8 +95,9 @@ python plotting/plot_capacity_performance.py
 ```
 
 Compares OBC model sizes against expert performance. Writes `capacity.svg` and
-`performance.csv` under `data/figures/capacity/`. Error bars show episode SEM for
-one run per model size.
+`performance.csv` under `data/figures/capacity/`. The script plots per-task bars with
+episode-level SEM for one run per model size. [Figure 6G](paper-figures.md#figure-6-control-dimensionality)
+aggregates across 14 task means and shows SEM across tasks.
 
 ### Bilateral Reward Plot
 
@@ -115,6 +117,10 @@ These read raw TensorBoard logs shipped alongside the checkpoints, or cached CSV
 Compares the base multi-task OBC policy against several single-task policies fine-tuned
 with PPO, plotting the solved fraction versus training steps from TensorBoard logs.
 Experiment paths are set near the top of the script.
+
+Use the [released CSV cache](#learning-curves-from-csv-inputs) to plot this experiment from
+Zenodo. To run the TensorBoard script, supply the single-task fine-tuning event logs
+separately.
 
 - **Script**: `plotting/plot_rl_finetuning_curves.py`
 - **Requires**: `data/final_benchmarks_extra/rl_finetuning/` and `data/final_benchmarks/example_training_curve/` (TensorBoard logs)
@@ -196,6 +202,6 @@ Single-task, transfer and base OBC logs are under `data/final_benchmarks/` in
 These folders contain training logs and configurations. The model and matching
 normalization file used in examples are under `example_checkpoint/`.
 
-Arnold RL fine-tuning logs are under `data/final_benchmarks_extra/rl_finetuning/`.
-The elbow curve uses `elbow_263_78374700`, an elbow-pose run initialized from the
-249 OBC base checkpoint. It does not reproduce the unavailable `elbow_pose_271_95774700` run.
+The TensorBoard script looks for Arnold RL fine-tuning logs under
+`data/final_benchmarks_extra/rl_finetuning/`. The cached elbow curve uses
+`elbow_263_78374700`, an elbow-pose run initialized from the 249 OBC base checkpoint.

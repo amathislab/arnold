@@ -55,7 +55,7 @@ absent, this is an OBC run — the rollouts come from the student.
 python src/main_bc_ppo_multi_task.py \
     --tasks hand_thumb_reach hand_index_reach hand_middle_reach hand_ring_reach hand_little_reach \
         reorient pen baoding_p1_cw baoding_p1_ccw baoding_p2 baoding_p2_overlap elbow_pose relocate kinesis kinesis \
-        relocate baoding_p1_cw baoding_p2 baoding_p2_overlap kinesis kinesis \
+        relocate baoding_p1_ccw baoding_p2 baoding_p2_overlap kinesis kinesis \
         relocate baoding_p1_ccw baoding_p2 baoding_p2_overlap kinesis kinesis \
     --load_path data/final_checkpoints/obc/seed_0 \
     --num_envs_per_task 2 \
@@ -121,7 +121,7 @@ coefficients:
 
 ## Coefficient cheat sheet
 
-Values are the paper's Table 5.
+These values appear in Table 5 of arXiv v2 and Table 4 of the final submission.
 
 | Regime | `imitation_coef` | `pg_coef` | `ent_coef` | `vf_coef` | `lr` | Expert rollout |
 | --- | --- | --- | --- | --- | --- | --- |

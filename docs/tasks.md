@@ -68,6 +68,11 @@ The training scripts encode this by **repeating a task name in `--tasks`** — e
 gets its own `--num_envs_per_task` environments. With `--num_envs_per_task 2`, a task listed
 three times receives 6 parallel environments. See [Training](training.md).
 
+The released `example_training_curve/args.json` and `example_checkpoint/args.json`
+allocate 2 environments to Baoding CW and 6 to Baoding CCW. The training examples use that
+released configuration. For the paper's Table S4 allocation of 4 each, replace one
+`baoding_p1_ccw` occurrence with `baoding_p1_cw`.
+
 ## Full list
 
 For copy-pasting into a `--tasks` argument (one occurrence each — not the imbalanced

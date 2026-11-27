@@ -12,6 +12,7 @@ python src/benchmark.py \
     --load path/to/your/model.zip \
     --task <task_names> \
     --arnold \
+    --normalize \
     --num_episodes <number_of_episodes> \
     --deterministic \
     --device <cpu_or_cuda> \
@@ -22,7 +23,8 @@ python src/benchmark.py \
 | --- | --- |
 | `--load` | Path to your trained model checkpoint. |
 | `--task` | One or many of the [available tasks](tasks.md). |
-| `--arnold` | Include if the model was trained with Arnold. |
+| `--arnold` | Use the Arnold environments and vocabulary for Arnold and OBC transformer checkpoints. |
+| `--normalize` | Restore the checkpoint's observation normalization. Use for models trained with normalization, including both examples below. |
 | `--num_episodes` | How many episodes to run for evaluation. |
 | `--deterministic` | Take deterministic actions from the policy. |
 | `--device` | `cpu` or `cuda`. |
@@ -33,11 +35,15 @@ python src/benchmark.py \
 
 ### Example: an Arnold model
 
+Extract `arnold-benchmark-results.tar.gz` and `kinesis.tar.gz` from the
+[data release](data.md) for this example.
+
 ```bash
 python src/benchmark.py \
     --load data/final_benchmarks/example_checkpoint/rl_model_64670238_steps.zip \
     --task kinesis \
     --arnold \
+    --normalize \
     --num_episodes 10 \
     --deterministic \
     --device cpu
@@ -50,6 +56,7 @@ python src/benchmark.py \
     --load data/final_checkpoints/obc/seed_0/rl_model_54974700_steps.zip \
     --task relocate \
     --arnold \
+    --normalize \
     --num_episodes 10 \
     --deterministic \
     --device cpu
@@ -85,6 +92,10 @@ python src/benchmark.py \
 ```
 
 ## Saving results for the plotting scripts
+
+The main performance comparison in [Figure 3](paper-figures.md#figure-3-multi-task-performance)
+uses 200 simulated episodes per task per training seed. The commands above run quick
+deterministic evaluations. Omit `--deterministic` to sample actions for a paper comparison.
 
 The plotting scripts read benchmark result JSONs from `data/final_benchmarks/` and
 `data/final_benchmarks_extra/`. To regenerate them rather than using the released ones, add

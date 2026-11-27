@@ -130,10 +130,11 @@ python plotting/analyze_subspaces.py --selection capacity_recordings --successfu
 Selections are explicit in `data/analysis/reproduction/signals.json`; customize them with
 `--selections`. Collect all listed policies/tasks first (see [Analysis signals](signals.md)).
 The commands write pairwise measurements, summaries and figures to `data/figures/subspaces/`.
-PVD is directed from the first condition to the second; PAD is the mean principal angle
+PVD is directed from the first condition to the second, and PAD is the mean principal angle
 in degrees. Shading is standard deviation across pairs. The default selections compare
-Arnold, expert, multi-task OBC and single-task OBC; these are additional comparisons and
-are not the multiple-Arnold-checkpoint comparison described in Figure 7 of the supplied PDF.
+Arnold, expert, multi-task OBC, and single-task OBC. The checkpoint comparison in panels
+C and D of [Figure 6](paper-figures.md#figure-6-control-dimensionality) also requires
+recordings from multiple Arnold checkpoints.
 
 
 For learning curves of policies trained inside a constrained subspace, see

@@ -170,16 +170,16 @@ python src/benchmark.py \
 
 | Figure | Paper | Script | Output |
 | --- | --- | --- | --- |
-| Final performance vs. action-space size, frozen and fine-tuned | S10 | `plotting/plot_csi_analysis.py` | `data/figures/csi_analysis/` (`.png` / `.svg`) |
-| Fine-tuning learning curves for each arm | S11 | `plotting/plot_csi_curves.py` | `data/figures/csi_analysis/` (`.png` / `.svg`) |
+| Final performance vs. action-space size, frozen and fine-tuned | 6J and S11 | `plotting/plot_csi_analysis.py` | `data/figures/csi_analysis/` (`.png` / `.svg`) |
+| Fine-tuning learning curves for each arm | S14 | `plotting/plot_csi_curves.py` | `data/figures/csi_analysis/` (`.png` / `.svg`) |
 
 !!! note "Script and output names"
     Both scripts and their output directory are named `csi_analysis`, but they belong to
     CSI-Finetuning, not to the [CSI analysis](csi-analysis.md) page.
 
-The performance plot reads benchmark result JSONs; the learning-curve plot reads
-TensorBoard logs. Both inputs ship in `data/final_benchmarks_extra/`, so the figures
-can be generated without running steps 1–4.
+The performance plot reads the released benchmark JSONs in `data/final_benchmarks_extra/`.
+The learning-curve plot requires TensorBoard logs collected during training. Supply those
+logs separately when running the second command.
 
 ```bash
 python plotting/plot_csi_analysis.py

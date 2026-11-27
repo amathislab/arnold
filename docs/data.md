@@ -1,31 +1,31 @@
 # Data and checkpoints
 
-The git repository contains code and environment/expert configuration files. Benchmark
-results, model weights, training logs and analysis data are external inputs. The release
-record is [Zenodo](https://zenodo.org/records/23015391).
-
-Environment and expert configurations are already included under `data/env_configs/` and
-`data/expert_configs/` without need to download from Zenodo. External inputs from Zenodo use this layout:
+The repository includes environment and expert configurations under `data/env_configs/`
+and `data/expert_configs/`. Download the experiment inputs from the
+[Zenodo release](https://zenodo.org/records/23015391).
 
 ## External inputs
 
-| Directory | Contents | Needed for |
+| Zenodo archive | Extracts to | Contents |
 | --- | --- | --- |
-| `data/final_benchmarks/` | Per-method/per-seed result JSONs and expert references; `arnold_single_task/` and `transfer_learning/` logs; `example_training_curve/` base OBC logs; `example_checkpoint/` with one checkpoint and matching normalization file. | Performance, ablation, student, transfer and fine-tuning plots; checkpoint-loading examples. |
-| `data/final_benchmarks_extra/` | CSI evaluation results and `csi*/training/` logs; bilateral and normalization ablations; `mt-curves/` caches; `rl_finetuning/` logs. | CSI, baseline and RL fine-tuning plots. |
-| `data/analysis/` | Curve caches, `reproduction/` metadata, compact hand signals, human/simulation EMG inputs, gait recordings and exported tables. | Learning curves, PCA/NMF summaries, hand and EMG analyses. |
-| `data/final_checkpoints/` | Separately released model checkpoints and associated normalization/configuration files. | Evaluation, fresh recordings and resumed training beyond the bundled example. |
-| `data/expert_policies/` | Expert policy checkpoints (`EXPERT_POLICIES_PATH`). | Expert evaluation and rollout collection. |
-| `data/kinesis/` | Locomotion model assets. | Instantiating the Kinesis environment. |
+| `arnold-benchmark-results.tar.gz` | `data/final_benchmarks/` | Per-seed benchmark results, expert references, single-task and transfer logs, and an example Arnold checkpoint. |
+| `arnold-benchmark-results-extra.tar.gz` | `data/final_benchmarks_extra/` | CSI evaluations, bilateral and normalization ablations, and cached multi-task RL baseline curves. |
+| `analysis.tar.gz` | `data/analysis/` | Cached learning and PCA/NMF curves, analysis selections, hand signals, EMG inputs, gait recordings, and exported tables. |
+| `arnold-final-checkpoints.tar.gz` | `data/final_checkpoints/` | Model weights with normalization and config files for evaluation, rollout collection, and resumed training. |
+| `expert-policies.tar.gz` | `data/expert_policies/` | Single-task expert checkpoints for training and evaluation. |
+| `kinesis.tar.gz` | `data/kinesis/` | MuJoCo model assets for the Walk to point task. |
 
-Extract the packages from the repository root:
+Run the commands for your downloaded archives from the repository root. The example
+assumes the archives are in the current directory.
 
 ```bash
 mkdir -p data
-tar -xzf final-benchmarks.tar.gz -C data
-tar -xzf final-benchmarks-extra.tar.gz -C data
+tar -xzf arnold-benchmark-results.tar.gz -C data
+tar -xzf arnold-benchmark-results-extra.tar.gz -C data
 tar -xzf expert-policies.tar.gz -C data
 tar -xzf analysis.tar.gz -C data
+tar -xzf arnold-final-checkpoints.tar.gz -C data
+tar -xzf kinesis.tar.gz -C data
 ```
 
 The single-task and transfer folders contain training logs and configurations, not model
@@ -48,8 +48,7 @@ data/
 │   ├── expert_policies/             # reference JSONs, not expert weights
 │   └── <method>/seed_<n>/           # benchmark results
 ├── final_benchmarks_extra/
-│   ├── csi*/training/               # CSI logs beside evaluation data
-│   ├── rl_finetuning/               # Arnold fine-tuning logs
+│   ├── csi*/                        # CSI evaluation results
 │   └── mt-curves/                   # cached MLP baseline curves
 ├── analysis/
 │   ├── reproduction/               # selections and references
